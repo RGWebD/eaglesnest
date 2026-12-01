@@ -9,7 +9,7 @@ const veil=$('.veil');if(veil){let seen=false;try{seen=sessionStorage.getItem('n
 const hdr=$('.hdr'),mbar=$('.mbar'),word=$('.cta-word');
 const onS=()=>{const y=scrollY,h=d.documentElement.scrollHeight-innerHeight;hdr&&hdr.classList.toggle('sc',y>10);d.documentElement.style.setProperty('--sp',h>0?(y/h).toFixed(4):0);mbar&&mbar.classList.toggle('show',y>500);
  if(word&&!RM){const r=word.parentElement.getBoundingClientRect();word.style.setProperty('--p',((innerHeight-r.top)/(innerHeight+r.height)-.5).toFixed(3))}
- const sc=$('.sc');if(sc){const r=sc.getBoundingClientRect();const q=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));sc.style.setProperty('--q',q.toFixed(3));$$('.sc-st',sc).forEach((s,i,a)=>{if(q>=i/(a.length)-.02)s.classList.add('lit')})}};
+ const sc=$('.seat');if(sc){const r=sc.getBoundingClientRect();const q=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));sc.style.setProperty('--q',q.toFixed(3));$$('.seat-st',sc).forEach((s,i,a)=>{if(q>=i/(a.length)-.02)s.classList.add('lit')})}};
 addEventListener('scroll',onS,{passive:true});onS();
 /* burger */
 const bg=$('.burger'),mn=$('#mnav');if(bg){const set=o=>{bg.setAttribute('aria-expanded',o);mn.classList.toggle('open',o);mn.setAttribute('aria-hidden',!o);d.body.classList.toggle('menu',o);d.body.style.overflow=o?'hidden':''};

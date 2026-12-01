@@ -102,8 +102,8 @@ def guestbook(revs=REVIEWS):
     ents=''.join(f'<blockquote class="gb-e" data-r style="--d:{i*.1:.1f}s"><p>“{e(q)}”</p><footer><span class="gb-sig">A Google reviewer</span><span class="gb-src">{I["google"]} Google review</span></footer></blockquote>' for i,(q,k) in enumerate(revs))
     return f'''<div class="gb"><div class="gb-spine" aria-hidden="true"></div><div class="gb-l"><p class="kick">The guest book</p><h2 class="split-h">Signed by <em>our guests.</em></h2><div class="gb-score"><b>{RATING}</b><div>{stars()}<span>{RCOUNT} Google reviews</span></div></div><a class="tlink" href="{GMAPS}" target="_blank" rel="noopener">Read them all on Google {I["arrow"]}</a></div><div class="gb-r">{ents}</div></div>'''
 def seating():
-    st=''.join(f'<li class="sc-st" data-r style="--d:{i*.08:.2f}s"><div class="sc-tb"><span>{i+1}</span></div><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i,(t,d) in enumerate(STEPS))
-    return f'<div class="sc"><div class="sc-floor" aria-hidden="true"><i class="sc-fill"></i></div><ol class="sc-list">{st}</ol></div>'
+    st=''.join(f'<li class="seat-st" data-r style="--d:{i*.08:.2f}s"><div class="seat-tb"><span>{i+1}</span></div><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i,(t,d) in enumerate(STEPS))
+    return f'<div class="seat"><div class="seat-floor" aria-hidden="true"><i class="seat-fill"></i></div><ol class="seat-list">{st}</ol></div>'
 def amen_cards(items=AMEN):
     return '<div class="am">'+''.join(f'<div class="am-c" data-r style="--d:{i*.06:.2f}s"><div class="am-plate"><span>{I[ic]}</span></div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i,(ic,t,d) in enumerate(items))+'</div>'
 marq=''.join(f'<span>{x}</span><i aria-hidden="true">✦</i>' for x in EVENTS)
@@ -144,7 +144,7 @@ add('weddings.html',f'Wedding & Reception Venue in Jacksonville, FL | {SHORT}',f
  cur='weddings.html',ld=[bc_ld([('Weddings','weddings.html')])])
 # ---------- CELEBRATIONS
 ET=[('cake','Birthdays','From first birthdays to milestone ones.'),('baby','Baby showers','A room to shower the parents-to-be.'),('grad','Graduations','A big room for a big accomplishment.'),('users','Family reunions','Space for every branch of the family.'),('glass','Retirement parties','Send them off in style.'),('tree','Holiday parties','Trees, drapes and a dance floor.'),('heart','Community gatherings','Room for your whole community.')]
-etc=''.join(f'<div class="et" data-r style="--d:{i*.05:.2f}s"><span class="et-ic">{I[ic]}</span><h3>{t}</h3><p>{d}</p></div>' for i,(ic,t,d) in enumerate(ET))
+etc=''.join(f'<div class="et" data-r style="--d:{i*.05:.2f}s"><span class="et-ic">{I[ic]}</span><h3>{t}</h3><p>{d}</p></div>' for i,(ic,t,d) in enumerate(ET))+f'<a class="et et-cta" href="inquire.html" data-r style="--d:.35s"><span class="et-ic">{I["spark"]}</span><h3>Something else?</h3><p>Tell us about it. {I["arrow"]}</p></a>'
 props=''.join(f'<figure class="pol" data-r style="--d:{i*.06:.2f}s;--r:{r}deg">{img(s,"(max-width:700px) 80vw, 24vw")}<figcaption>{c}</figcaption></figure>' for i,(s,c,r) in enumerate([('barbie-boxes','Life-size photo props','-2'),('barbie-car','A pink convertible cutout','1.5'),('rainbow-room','Rainbow drapes & pom-poms','-1'),('rainbow-backdrop','Color for the little ones','2')]))
 ww=''.join(f'<figure class="ww-f ww{i}">{img(s,"(max-width:800px) 45vw, 22vw")}</figure>' for i,s in enumerate(['draped-tunnel','winter-feathers','winter-trees','winter-tables']))
 hol=''.join(f'<figure class="pol" data-r style="--d:{i*.06:.2f}s;--r:{r}deg">{img(s,"(max-width:700px) 80vw, 30vw")}<figcaption>{c}</figcaption></figure>' for i,(s,c,r) in enumerate([('holiday-backdrop','A holiday photo backdrop','-1.5'),('black-gold-tables','Black, red & gold','1'),('drink-table','The drink table','-1')]))
