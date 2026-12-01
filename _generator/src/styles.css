@@ -20,7 +20,7 @@ p{margin:0 0 1em}.lead{font-size:1.16rem;color:var(--mute);max-width:60ch}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 50%,rgba(0,0,0,.08) 50.5%,transparent);pointer-events:none}
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -14px rgba(126,20,24,.7)}
 .btn svg{width:19px;height:19px;flex:none}
-.btn.ghost{background:transparent;color:var(--cr);border-color:rgba(180,35,42,.45)}.btn.ghost:hover{background:rgba(180,35,42,.06)}
+.btn.ghost::after{display:none}.btn.ghost{background:transparent;color:var(--cr);border-color:rgba(180,35,42,.45)}.btn.ghost:hover{background:rgba(180,35,42,.06)}
 .btn.lt{--bg:var(--iv);--fg:var(--ink)}.btn.ghost.lt{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 .btn.sm{min-height:42px;padding:0 16px;font-size:.9rem}.btn.xl{min-height:58px;padding:0 30px;font-size:1.04rem}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -51,7 +51,7 @@ p{margin:0 0 1em}.lead{font-size:1.16rem;color:var(--mute);max-width:60ch}
 .mnav>a{font:600 1.7rem/1.3 var(--disp);text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 .mnav .ctas{display:flex;flex-direction:column;gap:10px;margin-top:22px}.mnav .ctas .btn{flex:none}
 .m-addr{display:flex;gap:10px;margin-top:18px;color:#D9C9B5;font-size:.95rem}.m-addr svg{width:18px;flex:none}
-body.menu .hdr{background:var(--ink)}body.menu .brand{filter:brightness(0) invert(1)}
+body.menu .hdr{background:var(--ink)}.brand .b-dk{display:none}body.menu .brand .b-lt{display:none}body.menu .brand .b-dk{display:block}
 /* sparkle (sequin shimmer) */
 .sparkle{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(217,154,30,.55) 0 1.2px,transparent 1.6px),radial-gradient(circle,rgba(180,35,42,.28) 0 1px,transparent 1.4px);background-size:46px 52px,71px 63px;background-position:0 0,23px 31px;opacity:.55;animation:twinkle 4.5s ease-in-out infinite alternate;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%)}
 @keyframes twinkle{0%{opacity:.25;background-position:0 0,23px 31px}100%{opacity:.7;background-position:6px -8px,17px 39px}}

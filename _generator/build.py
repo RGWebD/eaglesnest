@@ -34,7 +34,7 @@ def stars(r=RATING,cls=''):
 def header(cur):
     items=''.join(f'<a href="{f}"'+(' aria-current="page"' if f==cur else '')+f'>{t}</a>' for f,t in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a><div class="sash" aria-hidden="true"><i></i></div>
-<header class="hdr"><div class="wrap"><a class="brand" href="index.html" aria-label="{e(SHORT)} home"><img src="assets/eaglesnest-lockup-light.svg" width="236" height="85" alt="The Eagle's Nest"></a>
+<header class="hdr"><div class="wrap"><a class="brand" href="index.html" aria-label="{e(SHORT)} home"><img class="b-lt" src="assets/eaglesnest-lockup-light.svg" width="236" height="85" alt="The Eagle's Nest"><img class="b-dk" src="assets/eaglesnest-lockup-dark.svg" width="236" height="85" alt="" loading="lazy"></a>
 <nav class="nav" aria-label="Main">{items}</nav><div class="hdr-cta">{btn_call("sm ghost")}{btn_inq("sm","Inquire")}</div>
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button></div></header>
 <nav class="mnav" id="mnav" aria-label="Mobile" aria-hidden="true"><a href="index.html">Home</a>{"".join(f'<a href="{f}">{t}</a>' for f,t in NAV)}<a href="inquire.html">Inquire</a><div class="ctas">{btn_call("lt")}{btn_inq("lt ghost")}</div><p class="m-addr">{I["pin"]}<span>{ADDR1}, {CITY}, {REGION} {ZIP}</span></p></nav>'''
